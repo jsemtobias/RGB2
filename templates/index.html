@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <div class="app-flex">
+    <div class="left-panel">
+      <form method="post" action="/">
+      <div>
+        <input id="color1" name="color1" type="text" placeholder="red" value="{{ color1 }}" required class="{% if 'color1' in invalid_fields %}invalid{% endif %}" />
+      </div>
+      <div>
+        <input id="color2" name="color2" type="text" placeholder="green" value="{{ color2 }}" required class="{% if 'color2' in invalid_fields %}invalid{% endif %}" />
+      </div>
+      <div>
+        <input id="color3" name="color3" type="text" placeholder="blue" value="{{ color3 }}" required class="{% if 'color3' in invalid_fields %}invalid{% endif %}" />
+      </div>
+      <button type="submit">Apply</button>
+    </form>
+
+    <div>
+      <ul style="padding-left: 0; list-style: none; margin: 0; max-height: 260px; overflow-y: auto; width: 180px; border: 1px solid #ddd; padding: 6px;">
+        {% for sample in color_names %}
+          <li style="display:flex; align-items:center; gap: 8px; margin-bottom: 3px; font-size: 0.9em;">
+            <span style="display:inline-block; width:14px; height:14px; border:1px solid #000; background-color: {{ sample }};"></span>
+            <span>{{ sample }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+<div class="main-content">
+  {% if colors %}
+    <div class="circle" style="background: linear-gradient(135deg, {{ colors[0] }}, {{ colors[1] }}, {{ colors[2] }});">go play <a href="//darkout.fun" target="_blank" style="color:black">DARK.OUT</a></div>
+  {% else %}
+    <div class="circle" style="background: linear-gradient(135deg, red, green, blue);"></div>
+  {% endif %}
+</div>
+
+<div class="right-panel">
+  <h2>History</h2>
+    {% if history %}
+      <ul style="padding-left: 0; list-style: none;">
+        {% for item in history %}
+          {% set c1, c2, c3 = item.split("|") %}
+          <li class="history-item" style="margin-bottom: 10px; display: flex; align-items: center; gap: 10px;">
+            <div style="display: flex; gap: 4px;">
+              <span title="{{ c1 }}" style="width: 16px; height: 16px; background-color: {{ c1 }}; border: 1px solid #000;"></span>
+              <span title="{{ c2 }}" style="width: 16px; height: 16px; background-color: {{ c2 }}; border: 1px solid #000;"></span>
+              <span title="{{ c3 }}" style="width: 16px; height: 16px; background-color: {{ c3 }}; border: 1px solid #000;"></span>
+            </div>
+            <form class="history-form" method="post" action="/">
+              <input type="hidden" name="color1" value="{{ c1 }}" />
+              <input type="hidden" name="color2" value="{{ c2 }}" />
+              <input type="hidden" name="color3" value="{{ c3 }}" />
+              <button type="submit">{{ c1 }}, {{ c2 }}, {{ c3 }}</button>
+            </form>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>No history yet.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
