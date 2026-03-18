@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>RGB</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        line-height: 1.4;
+        margin: 20px;
+      }
+      .app-flex {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+      }
+      .left-panel,
+      .right-panel {
+        max-width: 180px;
+        width: 180px;
+      }
+      .left-panel {
+        position: fixed;
+        top: 20px;
+        left: 20px;
+      }
+      .right-panel {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+      }
+      .left-panel form > div {
+        margin-bottom: 8px;
+      }
+      .left-panel label {
+        display: block;
+        margin-bottom: 2px;
+      }
+      input[type=text] {
+        width: 100%;
+        box-sizing: border-box;
+      }
+      .main-content {
+        text-align: center;
+      }
+      .circle {
+        height: calc(100dvh - 4px);
+        line-height: calc(100dvh - 4px);
+        font-size:16px;
+        aspect-ratio: 1 / 1;
+        position: absolute;
+        top:0;
+        left:50%;
+        transform:translate(-50%,0);
+        border-radius: 50%;
+        border:2px solid black;
+      }
+      .history-item {
+        margin-bottom: 8px;
+      }
+      .history-form { display: inline-block; }
+      .invalid {
+        border: 2px solid red;
+      }
+    </style>
+  </head>
+  <body>
+    {% block content %}{% endblock %}
+  </body>
+</html>
